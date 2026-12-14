@@ -79,6 +79,21 @@ Request body (all fields optional):
 
 Use the provided curl commands or import the Postman collection to test all endpoints.
 
+## Dashboard (frontend)
+
+`dashboard.html` in the project root is a self-contained web dashboard
+(single file, embedded CSS + vanilla JS, no frameworks) that talks to this API:
+
+- Add-course form, course card list, inline editing, delete with confirmation
+- Loading spinner, success/error messages (including backend error details)
+- Responsive layout; calls `http://localhost:8080/api/courses`
+
+To use it: start the backend (`mvn spring-boot:run`), then open `dashboard.html`
+with Live Server (right-click → *Open with Live Server*) or simply open the file
+in your browser — the API allows cross-origin calls (`@CrossOrigin`) for this.
+If the backend runs on another host/port, change `API_BASE_URL` at the top of the
+script in `dashboard.html`.
+
 ## Troubleshooting
 
 **Problem: "JAVA_HOME not set"**

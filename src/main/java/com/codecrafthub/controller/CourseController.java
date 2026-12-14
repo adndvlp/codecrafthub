@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+// (wildcard import above already covers @CrossOrigin)
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -18,6 +19,7 @@ import java.util.*;
  * LinkedHashMap is used so the JSON keys always come in the same order.
  */
 @RestController
+@CrossOrigin(origins = "*") // allow the standalone dashboard.html (opened as a file) to call the API
 @RequestMapping("")
 public class CourseController {
 
